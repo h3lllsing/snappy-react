@@ -75,6 +75,7 @@ const QaAudit39 = lazy(() => import('./pages/QaAudit39'))
 const QaAudit40 = lazy(() => import('./pages/QaAudit40'))
 const QaAudit41 = lazy(() => import('./pages/QaAudit41'))
 const QaAudit42 = lazy(() => import('./pages/QaAudit42'))
+const QaAudit43 = lazy(() => import('./pages/QaAudit43'))
 
 function Protected({ children, roles }) {
   const { user, loading } = useAuth()
@@ -174,6 +175,7 @@ export default function App() {
         <Route path="/qa40" element={<Protected roles={['super-admin']}><QaAudit40 /></Protected>} />
         <Route path="/qa41" element={<Protected roles={['super-admin']}><QaAudit41 /></Protected>} />
         <Route path="/qa42" element={<Protected roles={['super-admin']}><QaAudit42 /></Protected>} />
+        <Route path="/qa43" element={<Protected roles={['super-admin']}><QaAudit43 /></Protected>} />
 
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<NotFound />} />
