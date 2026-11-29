@@ -75,6 +75,7 @@ const NAV = [
     { to: '/qa37', label: 'Q&A Audit 37 — Incident 5a-5c', icon: ShieldCheck, roles: ['super-admin'] },
     { to: '/qa38', label: 'Q&A Audit 38 — Incident 5d/5e', icon: ShieldCheck, roles: ['super-admin'] },
     { to: '/qa39', label: 'Q&A Audit 39 — Incident start+verify', icon: ShieldCheck, roles: ['super-admin'] },
+    { to: '/qa40', label: 'Q&A Audit 40 — Incident cleanup', icon: ShieldCheck, roles: ['super-admin'] },
   ]},
 ]
 
