@@ -10,7 +10,7 @@ const ITEMS = [
   },
   {
     id: 2, title: '1b — stub kahan banta hai / kab stub bheja', status: 'PASS',
-    evidence: `LazyBodyLiteral::__toString()` (`ImapProtocol.php:5974+`) khali string return karta tha jab read fail ho — caller stringify kar ke chhota literal bhej sakta tha. Stream fail par `cmdFetch()` sirf `return false` karta tha (already-announced literal ke baad) → client ko adhoori body milti thi. Ab dono jagah tagged **NO** bheja jata hai, koi stub/partial nahi.',
+    evidence: 'LazyBodyLiteral::__toString() (ImapProtocol.php:5974+) khali string return karta tha jab read fail ho — caller stringify kar ke chhota literal bhej sakta tha. Stream fail par cmdFetch() sirf return false karta tha (already-announced literal ke baad) → client ko adhoori body milti thi. Ab dono jagah tagged NO bheja jata hai, koi stub/partial nahi.',
     next: '—',
   },
   {
