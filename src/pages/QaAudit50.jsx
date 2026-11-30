@@ -20,7 +20,7 @@ const ITEMS = [
   },
   {
     id: 4, title: '4 — Sent rows +2 (report only)', status: 'PASS',
-    evidence: `PushSentEmailsToServerJob.php:74 $raw = $mail->raw` aur `:140 appendRawToFolder($account,$sentFolder,$raw,'\\Seen')` — APPEND local raw property ke bytes bhejta hai, gz se nahi; local gz me bhi wahi raw stored hai. 9302 ka gz 11,479,846 B; boundary lines **1**, pehli boundary offset 11,479,806; hex ke ird-gird: `0d0a0d0a 2d2d...` yani blank line se turat pehle extra CRLF. Local Sent size field usse exclude karta hai (+2). Sent rows **repair nahi kiye** (36 rows).',
+    evidence: 'PushSentEmailsToServerJob.php:74 $raw = $mail->raw aur :140 appendRawToFolder($account,$sentFolder,$raw, Seen flag) — APPEND local raw property ke bytes bhejta hai, gz se nahi; local gz me bhi wahi raw stored hai. 9302 ka gz 11,479,846 B; boundary lines 1, pehli boundary offset 11,479,806; hex ke ird-gird: 0d0a0d0a 2d2d... yani blank line se turat pehle extra CRLF. Local Sent size field usse exclude karta hai (+2). Sent rows repair nahi kiye (36 rows).',
     next: 'Aap ijazat doon to alag task.',
   },
   {
