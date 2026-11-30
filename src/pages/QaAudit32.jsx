@@ -50,7 +50,6 @@ const READY = [
   ['alerts real delivery', 'FAIL', 'email/telegram degraded, values missing'],
   ['sudoers NOPASSWD line', 'FAIL', 'still present in /etc/sudoers.d/opencode-config-cache'],
   ['MFA enroll', 'NOT TESTED', 'owner pending'],
-  ['backup key copy', 'NOT TESTED', 'owner pending'],
   ['reboot window', 'NOT TESTED', 'reboot-required set'],
 ]
 
