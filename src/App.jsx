@@ -34,6 +34,7 @@ const ImapStatus = lazy(() => import('./pages/ImapStatus'))
 const OpsConsole = lazy(() => import('./pages/OpsConsole'))
 const WorkflowGuide = lazy(() => import('./pages/WorkflowGuide'))
 const QaAudit = lazy(() => import('./pages/QaAudit'))
+const QaHub = lazy(() => import('./pages/QaHub'))
 const QaAudit2 = lazy(() => import('./pages/QaAudit2'))
 const QaAudit3 = lazy(() => import('./pages/QaAudit3'))
 const QaAudit4 = lazy(() => import('./pages/QaAudit4'))
@@ -93,6 +94,12 @@ const QaAudit57 = lazy(() => import('./pages/QaAudit57'))
 const QaAudit58 = lazy(() => import('./pages/QaAudit58'))
 const QaAudit59 = lazy(() => import('./pages/QaAudit59'))
 const QaAudit60 = lazy(() => import('./pages/QaAudit60'))
+const QaAudit61 = lazy(() => import('./pages/QaAudit61'))
+const QaAudit63 = lazy(() => import('./pages/QaAudit63'))
+const QaAudit64 = lazy(() => import('./pages/QaAudit64'))
+const QaAudit65 = lazy(() => import('./pages/QaAudit65'))
+const QaAudit66 = lazy(() => import('./pages/QaAudit66'))
+const QaAudit67 = lazy(() => import('./pages/QaAudit67'))
 
 function Protected({ children, roles }) {
   const { user, loading } = useAuth()
@@ -150,7 +157,8 @@ export default function App() {
         <Route path="/change-password" element={<Protected><ChangePassword /></Protected>} />
         <Route path="/ops" element={<Protected roles={['super-admin','admin']}><OpsConsole /></Protected>} />
         <Route path="/workflow" element={<Protected roles={['super-admin']}><WorkflowGuide /></Protected>} />
-        <Route path="/qa" element={<Protected roles={['super-admin']}><QaAudit /></Protected>} />
+        <Route path="/qa" element={<Protected roles={['super-admin']}><QaHub /></Protected>} />
+        <Route path="/qa1" element={<Protected roles={['super-admin']}><QaAudit /></Protected>} />
         <Route path="/qa2" element={<Protected roles={['super-admin']}><QaAudit2 /></Protected>} />
         <Route path="/qa3" element={<Protected roles={['super-admin']}><QaAudit3 /></Protected>} />
         <Route path="/qa4" element={<Protected roles={['super-admin']}><QaAudit4 /></Protected>} />
@@ -210,6 +218,12 @@ export default function App() {
         <Route path="/qa58" element={<Protected roles={['super-admin']}><QaAudit58 /></Protected>} />
         <Route path="/qa59" element={<Protected roles={['super-admin']}><QaAudit59 /></Protected>} />
         <Route path="/qa60" element={<Protected roles={['super-admin']}><QaAudit60 /></Protected>} />
+        <Route path="/qa61" element={<Protected roles={['super-admin']}><QaAudit61 /></Protected>} />
+        <Route path="/qa63" element={<Protected roles={['super-admin']}><QaAudit63 /></Protected>} />
+        <Route path="/qa64" element={<Protected roles={['super-admin']}><QaAudit64 /></Protected>} />
+        <Route path="/qa65" element={<Protected roles={['super-admin']}><QaAudit65 /></Protected>} />
+        <Route path="/qa66" element={<Protected roles={['super-admin']}><QaAudit66 /></Protected>} />
+        <Route path="/qa67" element={<Protected roles={['super-admin']}><QaAudit67 /></Protected>} />
 
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<NotFound />} />

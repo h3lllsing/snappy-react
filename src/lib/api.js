@@ -137,6 +137,7 @@ export const api = {
   opsIssue: async (id) => get(`/ops/issues/${id}/timeline`),
   opsIssueTimeline: async (id) => get(`/ops/issues/${id}/timeline`),
   opsEvents: async () => list(async () => get('/ops/events')),
+  qaChatFeed: async () => get('/qa/chat-feed'),
   opsStream: async (after) =>
     get('/ops/stream' + (after !== null && after !== undefined && after !== '' ? '?after=' + encodeURIComponent(after) : '')),
   opsMetrics: async () => get('/ops/metrics'),
