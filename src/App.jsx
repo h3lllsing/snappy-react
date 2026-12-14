@@ -16,6 +16,8 @@ import Search from './pages/Search'
 import Webmail from './pages/Webmail'
 import NotFound from './pages/NotFound'
 
+const QA_ENABLED = import.meta.env.VITE_QA === 'true'
+
 // Admin-only surfaces are loaded on demand so the daily-use bundle stays small.
 const Brands = lazy(() => import('./pages/Brands'))
 const Teams = lazy(() => import('./pages/Teams'))
@@ -33,73 +35,73 @@ const QueueMonitor = lazy(() => import('./pages/QueueMonitor'))
 const ImapStatus = lazy(() => import('./pages/ImapStatus'))
 const OpsConsole = lazy(() => import('./pages/OpsConsole'))
 const WorkflowGuide = lazy(() => import('./pages/WorkflowGuide'))
-const QaAudit = lazy(() => import('./pages/QaAudit'))
-const QaHub = lazy(() => import('./pages/QaHub'))
-const QaAudit2 = lazy(() => import('./pages/QaAudit2'))
-const QaAudit3 = lazy(() => import('./pages/QaAudit3'))
-const QaAudit4 = lazy(() => import('./pages/QaAudit4'))
-const QaAudit5 = lazy(() => import('./pages/QaAudit5'))
-const QaAudit6 = lazy(() => import('./pages/QaAudit6'))
-const QaAudit7 = lazy(() => import('./pages/QaAudit7'))
-const QaAudit8 = lazy(() => import('./pages/QaAudit8'))
-const QaAudit9 = lazy(() => import('./pages/QaAudit9'))
-const QaAudit10 = lazy(() => import('./pages/QaAudit10'))
-const QaAudit11 = lazy(() => import('./pages/QaAudit11'))
-const QaAudit12 = lazy(() => import('./pages/QaAudit12'))
-const QaAudit13 = lazy(() => import('./pages/QaAudit13'))
-const QaAudit14 = lazy(() => import('./pages/QaAudit14'))
-const QaAudit15 = lazy(() => import('./pages/QaAudit15'))
-const QaAudit16 = lazy(() => import('./pages/QaAudit16'))
-const QaAudit17 = lazy(() => import('./pages/QaAudit17'))
-const QaAudit18 = lazy(() => import('./pages/QaAudit18'))
-const QaAudit19 = lazy(() => import('./pages/QaAudit19'))
-const QaAudit20 = lazy(() => import('./pages/QaAudit20'))
-const QaAudit21 = lazy(() => import('./pages/QaAudit21'))
-const QaAudit22 = lazy(() => import('./pages/QaAudit22'))
-const QaAudit23 = lazy(() => import('./pages/QaAudit23'))
-const QaAudit24 = lazy(() => import('./pages/QaAudit24'))
-const QaAudit25 = lazy(() => import('./pages/QaAudit25'))
-const QaAudit26 = lazy(() => import('./pages/QaAudit26'))
-const QaAudit27 = lazy(() => import('./pages/QaAudit27'))
-const QaAudit28 = lazy(() => import('./pages/QaAudit28'))
-const QaAudit29 = lazy(() => import('./pages/QaAudit29'))
-const QaAudit30 = lazy(() => import('./pages/QaAudit30'))
-const QaAudit31 = lazy(() => import('./pages/QaAudit31'))
-const QaAudit32 = lazy(() => import('./pages/QaAudit32'))
-const QaAudit33 = lazy(() => import('./pages/QaAudit33'))
-const QaAudit34 = lazy(() => import('./pages/QaAudit34'))
-const QaAudit35 = lazy(() => import('./pages/QaAudit35'))
-const QaAudit36 = lazy(() => import('./pages/QaAudit36'))
-const QaAudit37 = lazy(() => import('./pages/QaAudit37'))
-const QaAudit38 = lazy(() => import('./pages/QaAudit38'))
-const QaAudit39 = lazy(() => import('./pages/QaAudit39'))
-const QaAudit40 = lazy(() => import('./pages/QaAudit40'))
-const QaAudit41 = lazy(() => import('./pages/QaAudit41'))
-const QaAudit42 = lazy(() => import('./pages/QaAudit42'))
-const QaAudit43 = lazy(() => import('./pages/QaAudit43'))
-const QaAudit44 = lazy(() => import('./pages/QaAudit44'))
-const QaAudit45 = lazy(() => import('./pages/QaAudit45'))
-const QaAudit46 = lazy(() => import('./pages/QaAudit46'))
-const QaAudit47 = lazy(() => import('./pages/QaAudit47'))
-const QaAudit48 = lazy(() => import('./pages/QaAudit48'))
-const QaAudit49 = lazy(() => import('./pages/QaAudit49'))
-const QaAudit50 = lazy(() => import('./pages/QaAudit50'))
-const QaAudit51 = lazy(() => import('./pages/QaAudit51'))
-const QaAudit52 = lazy(() => import('./pages/QaAudit52'))
-const QaAudit53 = lazy(() => import('./pages/QaAudit53'))
-const QaAudit54 = lazy(() => import('./pages/QaAudit54'))
-const QaAudit55 = lazy(() => import('./pages/QaAudit55'))
-const QaAudit56 = lazy(() => import('./pages/QaAudit56'))
-const QaAudit57 = lazy(() => import('./pages/QaAudit57'))
-const QaAudit58 = lazy(() => import('./pages/QaAudit58'))
-const QaAudit59 = lazy(() => import('./pages/QaAudit59'))
-const QaAudit60 = lazy(() => import('./pages/QaAudit60'))
-const QaAudit61 = lazy(() => import('./pages/QaAudit61'))
-const QaAudit63 = lazy(() => import('./pages/QaAudit63'))
-const QaAudit64 = lazy(() => import('./pages/QaAudit64'))
-const QaAudit65 = lazy(() => import('./pages/QaAudit65'))
-const QaAudit66 = lazy(() => import('./pages/QaAudit66'))
-const QaAudit67 = lazy(() => import('./pages/QaAudit67'))
+const QaAudit = QA_ENABLED ? lazy(() => import('./pages/QaAudit')) : null
+const QaHub = QA_ENABLED ? lazy(() => import('./pages/QaHub')) : null
+const QaAudit2 = QA_ENABLED ? lazy(() => import('./pages/QaAudit2')) : null
+const QaAudit3 = QA_ENABLED ? lazy(() => import('./pages/QaAudit3')) : null
+const QaAudit4 = QA_ENABLED ? lazy(() => import('./pages/QaAudit4')) : null
+const QaAudit5 = QA_ENABLED ? lazy(() => import('./pages/QaAudit5')) : null
+const QaAudit6 = QA_ENABLED ? lazy(() => import('./pages/QaAudit6')) : null
+const QaAudit7 = QA_ENABLED ? lazy(() => import('./pages/QaAudit7')) : null
+const QaAudit8 = QA_ENABLED ? lazy(() => import('./pages/QaAudit8')) : null
+const QaAudit9 = QA_ENABLED ? lazy(() => import('./pages/QaAudit9')) : null
+const QaAudit10 = QA_ENABLED ? lazy(() => import('./pages/QaAudit10')) : null
+const QaAudit11 = QA_ENABLED ? lazy(() => import('./pages/QaAudit11')) : null
+const QaAudit12 = QA_ENABLED ? lazy(() => import('./pages/QaAudit12')) : null
+const QaAudit13 = QA_ENABLED ? lazy(() => import('./pages/QaAudit13')) : null
+const QaAudit14 = QA_ENABLED ? lazy(() => import('./pages/QaAudit14')) : null
+const QaAudit15 = QA_ENABLED ? lazy(() => import('./pages/QaAudit15')) : null
+const QaAudit16 = QA_ENABLED ? lazy(() => import('./pages/QaAudit16')) : null
+const QaAudit17 = QA_ENABLED ? lazy(() => import('./pages/QaAudit17')) : null
+const QaAudit18 = QA_ENABLED ? lazy(() => import('./pages/QaAudit18')) : null
+const QaAudit19 = QA_ENABLED ? lazy(() => import('./pages/QaAudit19')) : null
+const QaAudit20 = QA_ENABLED ? lazy(() => import('./pages/QaAudit20')) : null
+const QaAudit21 = QA_ENABLED ? lazy(() => import('./pages/QaAudit21')) : null
+const QaAudit22 = QA_ENABLED ? lazy(() => import('./pages/QaAudit22')) : null
+const QaAudit23 = QA_ENABLED ? lazy(() => import('./pages/QaAudit23')) : null
+const QaAudit24 = QA_ENABLED ? lazy(() => import('./pages/QaAudit24')) : null
+const QaAudit25 = QA_ENABLED ? lazy(() => import('./pages/QaAudit25')) : null
+const QaAudit26 = QA_ENABLED ? lazy(() => import('./pages/QaAudit26')) : null
+const QaAudit27 = QA_ENABLED ? lazy(() => import('./pages/QaAudit27')) : null
+const QaAudit28 = QA_ENABLED ? lazy(() => import('./pages/QaAudit28')) : null
+const QaAudit29 = QA_ENABLED ? lazy(() => import('./pages/QaAudit29')) : null
+const QaAudit30 = QA_ENABLED ? lazy(() => import('./pages/QaAudit30')) : null
+const QaAudit31 = QA_ENABLED ? lazy(() => import('./pages/QaAudit31')) : null
+const QaAudit32 = QA_ENABLED ? lazy(() => import('./pages/QaAudit32')) : null
+const QaAudit33 = QA_ENABLED ? lazy(() => import('./pages/QaAudit33')) : null
+const QaAudit34 = QA_ENABLED ? lazy(() => import('./pages/QaAudit34')) : null
+const QaAudit35 = QA_ENABLED ? lazy(() => import('./pages/QaAudit35')) : null
+const QaAudit36 = QA_ENABLED ? lazy(() => import('./pages/QaAudit36')) : null
+const QaAudit37 = QA_ENABLED ? lazy(() => import('./pages/QaAudit37')) : null
+const QaAudit38 = QA_ENABLED ? lazy(() => import('./pages/QaAudit38')) : null
+const QaAudit39 = QA_ENABLED ? lazy(() => import('./pages/QaAudit39')) : null
+const QaAudit40 = QA_ENABLED ? lazy(() => import('./pages/QaAudit40')) : null
+const QaAudit41 = QA_ENABLED ? lazy(() => import('./pages/QaAudit41')) : null
+const QaAudit42 = QA_ENABLED ? lazy(() => import('./pages/QaAudit42')) : null
+const QaAudit43 = QA_ENABLED ? lazy(() => import('./pages/QaAudit43')) : null
+const QaAudit44 = QA_ENABLED ? lazy(() => import('./pages/QaAudit44')) : null
+const QaAudit45 = QA_ENABLED ? lazy(() => import('./pages/QaAudit45')) : null
+const QaAudit46 = QA_ENABLED ? lazy(() => import('./pages/QaAudit46')) : null
+const QaAudit47 = QA_ENABLED ? lazy(() => import('./pages/QaAudit47')) : null
+const QaAudit48 = QA_ENABLED ? lazy(() => import('./pages/QaAudit48')) : null
+const QaAudit49 = QA_ENABLED ? lazy(() => import('./pages/QaAudit49')) : null
+const QaAudit50 = QA_ENABLED ? lazy(() => import('./pages/QaAudit50')) : null
+const QaAudit51 = QA_ENABLED ? lazy(() => import('./pages/QaAudit51')) : null
+const QaAudit52 = QA_ENABLED ? lazy(() => import('./pages/QaAudit52')) : null
+const QaAudit53 = QA_ENABLED ? lazy(() => import('./pages/QaAudit53')) : null
+const QaAudit54 = QA_ENABLED ? lazy(() => import('./pages/QaAudit54')) : null
+const QaAudit55 = QA_ENABLED ? lazy(() => import('./pages/QaAudit55')) : null
+const QaAudit56 = QA_ENABLED ? lazy(() => import('./pages/QaAudit56')) : null
+const QaAudit57 = QA_ENABLED ? lazy(() => import('./pages/QaAudit57')) : null
+const QaAudit58 = QA_ENABLED ? lazy(() => import('./pages/QaAudit58')) : null
+const QaAudit59 = QA_ENABLED ? lazy(() => import('./pages/QaAudit59')) : null
+const QaAudit60 = QA_ENABLED ? lazy(() => import('./pages/QaAudit60')) : null
+const QaAudit61 = QA_ENABLED ? lazy(() => import('./pages/QaAudit61')) : null
+const QaAudit63 = QA_ENABLED ? lazy(() => import('./pages/QaAudit63')) : null
+const QaAudit64 = QA_ENABLED ? lazy(() => import('./pages/QaAudit64')) : null
+const QaAudit65 = QA_ENABLED ? lazy(() => import('./pages/QaAudit65')) : null
+const QaAudit66 = QA_ENABLED ? lazy(() => import('./pages/QaAudit66')) : null
+const QaAudit67 = QA_ENABLED ? lazy(() => import('./pages/QaAudit67')) : null
 
 function Protected({ children, roles }) {
   const { user, loading } = useAuth()
@@ -157,6 +159,7 @@ export default function App() {
         <Route path="/change-password" element={<Protected><ChangePassword /></Protected>} />
         <Route path="/ops" element={<Protected roles={['super-admin','admin']}><OpsConsole /></Protected>} />
         <Route path="/workflow" element={<Protected roles={['super-admin']}><WorkflowGuide /></Protected>} />
+        {QA_ENABLED && (<>
         <Route path="/qa" element={<Protected roles={['super-admin']}><QaHub /></Protected>} />
         <Route path="/qa1" element={<Protected roles={['super-admin']}><QaAudit /></Protected>} />
         <Route path="/qa2" element={<Protected roles={['super-admin']}><QaAudit2 /></Protected>} />
@@ -224,6 +227,7 @@ export default function App() {
         <Route path="/qa65" element={<Protected roles={['super-admin']}><QaAudit65 /></Protected>} />
         <Route path="/qa66" element={<Protected roles={['super-admin']}><QaAudit66 /></Protected>} />
         <Route path="/qa67" element={<Protected roles={['super-admin']}><QaAudit67 /></Protected>} />
+        </>)}
 
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<NotFound />} />
