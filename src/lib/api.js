@@ -1,5 +1,6 @@
 // Every method talks to the live Laravel API through the shared http client.
 import { http, unwrapList, setBearerToken } from './http'
+import { unwrapDoc } from './envelope'
 
 const list = async (fn) => unwrapList(await fn())
 const get = async (path) => (await http.get(path)).data
@@ -162,7 +163,7 @@ export const api = {
   // Owner-only docs viewer. Path segments are encoded individually so nested
   // EVIDENCE files survive the "/" in the route parameter.
   qaDocs: async () => list(async () => get('/qa/docs')),
-  qaDoc: async (path) => get(`/qa/docs/${String(path).split('/').map(encodeURIComponent).join('/')}`),
+  qaDoc: async (path) => unwrapDoc(await get(`/qa/docs/${String(path).split('/').map(encodeURIComponent).join('/')}`)),
 }
 
 export default api
