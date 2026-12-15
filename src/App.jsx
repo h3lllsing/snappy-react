@@ -35,8 +35,8 @@ const QueueMonitor = lazy(() => import('./pages/QueueMonitor'))
 const ImapStatus = lazy(() => import('./pages/ImapStatus'))
 const OpsConsole = lazy(() => import('./pages/OpsConsole'))
 const WorkflowGuide = lazy(() => import('./pages/WorkflowGuide'))
+const QaDocs = lazy(() => import('./pages/QaDocs'))
 const QaAudit = QA_ENABLED ? lazy(() => import('./pages/QaAudit')) : null
-const QaHub = QA_ENABLED ? lazy(() => import('./pages/QaHub')) : null
 const QaAudit2 = QA_ENABLED ? lazy(() => import('./pages/QaAudit2')) : null
 const QaAudit3 = QA_ENABLED ? lazy(() => import('./pages/QaAudit3')) : null
 const QaAudit4 = QA_ENABLED ? lazy(() => import('./pages/QaAudit4')) : null
@@ -159,8 +159,8 @@ export default function App() {
         <Route path="/change-password" element={<Protected><ChangePassword /></Protected>} />
         <Route path="/ops" element={<Protected roles={['super-admin','admin']}><OpsConsole /></Protected>} />
         <Route path="/workflow" element={<Protected roles={['super-admin']}><WorkflowGuide /></Protected>} />
+        <Route path="/qa" element={<Protected roles={['super-admin']}><QaDocs /></Protected>} />
         {QA_ENABLED && (<>
-        <Route path="/qa" element={<Protected roles={['super-admin']}><QaHub /></Protected>} />
         <Route path="/qa1" element={<Protected roles={['super-admin']}><QaAudit /></Protected>} />
         <Route path="/qa2" element={<Protected roles={['super-admin']}><QaAudit2 /></Protected>} />
         <Route path="/qa3" element={<Protected roles={['super-admin']}><QaAudit3 /></Protected>} />

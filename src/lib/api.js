@@ -158,6 +158,11 @@ export const api = {
   // No backend cancellation route exists for a failed job; fetch the failed
   // job list so operators can act through the supported queue controls.
   cancelOpsJob: async () => list(async () => get('/admin/jobs/failed')),
+
+  // Owner-only docs viewer. Path segments are encoded individually so nested
+  // EVIDENCE files survive the "/" in the route parameter.
+  qaDocs: async () => list(async () => get('/qa/docs')),
+  qaDoc: async (path) => get(`/qa/docs/${String(path).split('/').map(encodeURIComponent).join('/')}`),
 }
 
 export default api
