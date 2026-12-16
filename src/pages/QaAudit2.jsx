@@ -6,7 +6,7 @@ import { Breadcrumbs } from '../components/layout/AppShell'
 const ITEMS = [
   {
     id: 1, title: 'Report se sudo password hatao + shell history clear command', status: 'PASS',
-    evidence: 'grep -rn "Itrs" src docs → current QaAudit.jsx line scrubbed; naya text: "Sudo password is report se hata diya gaya hai (secret output me nahi dikhanay ke liye)". Command: `history -c && history -w && : > ~/.bash_history`. NOTE: purane FE commit history me purana string reh sakta hai — rotation owner karega.',
+    evidence: 'grep -rn "[REDACTED]" src docs → current QaAudit.jsx line scrubbed; naya text: "Sudo password is report se hata diya gaya hai (secret output me nahi dikhanay ke liye)". Command: `history -c && history -w && : > ~/.bash_history`. NOTE: purane FE commit history me purana string reh sakta hai — rotation owner karega.',
     next: 'Aap history command chalayein; git history cleanup rotation ke saath.',
   },
   {
