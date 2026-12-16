@@ -97,19 +97,32 @@ export default function QaDocs() {
     for (const entry of entries) {
       if (!entry.session) continue
       const current = map.get(entry.session)
-      if (!current || Number(entry.ts || 0) > Number(current.ts || 0)) {
+      const ts = Number(entry.ts || 0)
+      if (!current) {
         map.set(entry.session, {
           id: entry.session,
           title: entry.title || entry.session,
-          ts: Number(entry.ts || 0),
+          ts,
+          count: 1,
         })
+        continue
+      }
+      current.count += 1
+      if (ts > current.ts) {
+        current.ts = ts
+        current.title = entry.title || current.title
       }
     }
     return [...map.values()].sort((a, b) => b.ts - a.ts)
   }, [entries])
 
   const latestSession = sessions[0]?.id || 'all'
-  const activeSession = sessionFilter === 'auto' ? latestSession : sessionFilter
+  const mainSession = [...sessions].sort((a, b) => (b.count - a.count) || (b.ts - a.ts))[0]?.id || 'all'
+  const activeSession = sessionFilter === 'auto'
+    ? mainSession
+    : sessionFilter === 'latest'
+      ? latestSession
+      : sessionFilter
   const visibleEntries = useMemo(
     () => (activeSession === 'all' ? entries : entries.filter(entry => entry.session === activeSession)),
     [entries, activeSession]
@@ -167,7 +180,8 @@ export default function QaDocs() {
                   className="max-w-xs"
                   aria-label="Filter by session"
                 >
-                  <option value="auto">Latest session</option>
+                  <option value="auto">Main session (most messages)</option>
+                  <option value="latest">Latest session</option>
                   <option value="all">All sessions</option>
                   {sessions.map(session => (
                     <option key={session.id} value={session.id}>
